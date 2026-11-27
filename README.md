@@ -35,10 +35,11 @@ Entwickelt für Trainer und Trainingsvertretungen, um in der Sporthalle innerhal
 - **PWA & Offline Service Worker:**
   - Automatische Offline-Verfügbarkeit dank Service Worker Caching (`vite-plugin-pwa`). Funktioniert auch im tiefsten Funkloch moderner Stahlbeton-Sporthallen.
   - Auf dem Smartphone (iOS / Android) direkt zum Home-Bildschirm als App hinzufügbar mit individuellem App-Icon (`apple-touch-icon.png`, `badminton-shuttle.svg`).
-- **DSGVO-konformer, verschlüsselter Vertretungs-Transfer:**
-  - Geht der Trainer in Urlaub oder ist krank, erzeugt ein Klick auf *"Daten verschlüsselt exportieren"* eine mit **AES-GCM (256-Bit)** und Passwort geschützte Sicherungsdatei (`.enc`).
-  - Diese kann bedenkenlos per Messenger an die Vertretung geschickt werden.
-  - Die Vertretung öffnet die Web-App auf dem eigenen Smartphone, gibt das Passwort ein und hat sofort denselben Datenstand.
+- **Turniermodus ("Turniervorbereitung"):**
+  - Gezielte Vorbereitung auf Doppel-/Mixed-Turniere (inkl. fairer Rundenaufteilung bei Mehrfachmeldungen) sowie Schleifchenturniere (mit automatischer Deaktivierung nach dem Turnierdatum).
+- **QR-Code Schnellübergabe & verschlüsselter Vertretungs-Transfer (DSGVO):**
+  - **Display-zu-Display per QR-Code:** Komprimiert alle 42 Vereinsmitglieder, Stärken, Evidenzen, Historie und Turniereinstellungen in einen einzigen QR-Code (~800 Zeichen), den die Urlaubsvertretung in der Halle in einer Sekunde per Handykamera abscannt.
+  - **Datei-Transfer aus der Ferne:** Alternativ erzeugt ein Klick auf *"Backup herunterladen (.enc)"* eine mit **AES-GCM (256-Bit)** und Passwort geschützte Sicherungsdatei für den Versand per WhatsApp oder E-Mail.
 
 ---
 
@@ -73,7 +74,7 @@ Anschließend die im Terminal angezeigte URL (z. B. `http://localhost:5173`) im 
 
 ### Automatisierte Tests ausführen
 ```bash
-# Führt alle 45 Vitest-Unittests aus
+# Führt alle 60 Vitest-Unittests aus
 npm run test
 ```
 
@@ -91,5 +92,5 @@ Die fertige, statische PWA-Web-App liegt im Ordner `dist/` und wird automatisch 
 - **Styling:** Tailwind CSS v4 (Touch-optimierte Bedienelemente für Einhandbedienung am Spielfeldrand)
 - **Offline / PWA:** Vite PWA mit Service Worker Cache-First-Strategie und Web App Manifest
 - **Kryptografie:** Web Crypto API (`SubtleCrypto` AES-GCM 256-Bit mit PBKDF2, 100.000 Iterationen)
-- **Testing:** 45 automatisierte Unittests mit Vitest für mathematische Paarungsbalance, Historien-Strafen, Trainer-Joker-Eindeutigkeit, Trainer-Challenge, Gastspieler-Logik, Selbsteinstufung und Speicherpersistenz.
+- **Testing:** 60 automatisierte Unittests mit Vitest für mathematische Paarungsbalance, Partner- & Gegner-Rotation (Time-Decay), Turniermodus, Trainer-Joker-Eindeutigkeit, Trainer-Challenge, Gastspieler-Logik, Selbsteinstufung, QR-Kompression und Speicherpersistenz.
 - **Git & Deployment:** Sichere Authentifizierung via SSH-Keys und automatisches CI/CD-Deployment über GitHub Actions.

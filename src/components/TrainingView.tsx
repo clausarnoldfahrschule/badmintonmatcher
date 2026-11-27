@@ -86,7 +86,7 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
     return initial;
   });
 
-  // Synchronisiere attendance, sobald sich die Spielerliste ändert (z.B. neue Spieler hinzugefügt)
+  // Synchronisiere attendance, sobald sich die Spielerliste ändert (z.B. neue Spieler oder Statuswechsel auf pausierend)
   useEffect(() => {
     setAttendance(prev => {
       const updated = { ...prev };
@@ -94,6 +94,9 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
       players.forEach(p => {
         if (updated[p.id] === undefined) {
           updated[p.id] = { round1: p.isActive, round2: p.isActive, round3: p.isActive };
+          changed = true;
+        } else if (!p.isActive && (updated[p.id].round1 || updated[p.id].round2 || updated[p.id].round3)) {
+          updated[p.id] = { round1: false, round2: false, round3: false };
           changed = true;
         }
       });
@@ -131,16 +134,18 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
     });
   }, [sessionPlan, attendance, activeRoundTab, trainerAvailable, sessionSaved, preSavePlayersSnapshot]);
 
-  // Zähle anwesende Spieler pro Runde
-  const activeCountR1 = players.filter(p => attendance[p.id]?.round1).length;
-  const activeCountR2 = players.filter(p => attendance[p.id]?.round2).length;
-  const activeCountR3 = players.filter(p => attendance[p.id]?.round3).length;
+  // Zähle anwesende aktive Spieler pro Runde
+  const activeCountR1 = players.filter(p => p.isActive && attendance[p.id]?.round1).length;
+  const activeCountR2 = players.filter(p => p.isActive && attendance[p.id]?.round2).length;
+  const activeCountR3 = players.filter(p => p.isActive && attendance[p.id]?.round3).length;
+  const pausedMembersCount = players.filter(p => !p.isActive && !p.isGuest).length;
 
   const toggleAll = (state: boolean) => {
     setWarningMsg(null);
     const updated: typeof attendance = {};
     players.forEach(p => {
-      updated[p.id] = { round1: state, round2: state, round3: state };
+      const next = p.isActive ? state : false;
+      updated[p.id] = { round1: next, round2: next, round3: next };
     });
     setAttendance(updated);
   };
@@ -280,31 +285,41 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
   };
 
   const handleResetSession = () => {
+    const confirmResetMsg = sessionSaved
+      ? 'Möchtest du den aktuellen Spielplan schließen und einen neuen Trainingsabend vorbereiten?'
+      : 'Achtung: Der heutige Abend wurde noch nicht in der Historie gesichert!\n\nMöchtest du den Spielplan trotzdem verwerfen und einen neuen Trainingsabend vorbereiten?';
+
+    if (!window.confirm(confirmResetMsg)) {
+      return;
+    }
+
     const guests = players.filter(p => p.isGuest);
-    let promptMsg = 'Möchtest du den aktuellen Trainingsabend abschließen/zurücksetzen und einen neuen Abend vorbereiten? Der aktuelle Spielplan wird geleert.';
+    let targetPlayers = players;
+
     if (guests.length > 0) {
-      promptMsg += `\n\nHinweis: Es waren ${guests.length} Gastspieler angemeldet. Sollen diese Gastspieler für den neuen Abend entfernt werden?`;
-    }
-
-    if (window.confirm(promptMsg)) {
-      clearActiveSession();
-      setSessionPlan(null);
-      setSessionSaved(false);
-      setPreSavePlayersSnapshot(null);
-      setActiveRoundTab(1);
-
-      // Gäste für den nächsten Abend entfernen
-      const regularPlayers = players.filter(p => !p.isGuest);
-      if (onUpdatePlayers && guests.length > 0) {
-        onUpdatePlayers(regularPlayers);
+      const guestNames = guests.map(g => g.name).join(', ');
+      const removeGuests = window.confirm(
+        `Es ${guests.length === 1 ? 'ist noch 1 Gastspieler' : `sind noch ${guests.length} Gastspieler`} eingetragen (${guestNames}).\n\nSollen diese temporären Gäste für den neuen Abend entfernt werden?\n(OK = Gäste entfernen, Abbrechen = Gäste behalten)`
+      );
+      if (removeGuests) {
+        targetPlayers = players.filter(p => !p.isGuest);
+        if (onUpdatePlayers) {
+          onUpdatePlayers(targetPlayers);
+        }
       }
-
-      const resetAtt: Record<string, { round1: boolean; round2: boolean; round3: boolean }> = {};
-      regularPlayers.forEach(p => {
-        resetAtt[p.id] = { round1: p.isActive, round2: p.isActive, round3: p.isActive };
-      });
-      setAttendance(resetAtt);
     }
+
+    clearActiveSession();
+    setSessionPlan(null);
+    setSessionSaved(false);
+    setPreSavePlayersSnapshot(null);
+    setActiveRoundTab(1);
+
+    const resetAtt: Record<string, { round1: boolean; round2: boolean; round3: boolean }> = {};
+    targetPlayers.forEach(p => {
+      resetAtt[p.id] = { round1: p.isActive, round2: p.isActive, round3: p.isActive };
+    });
+    setAttendance(resetAtt);
   };
 
   const handleAddGuest = (guestData: {
@@ -654,9 +669,9 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
           </div>
         )}
 
-        {/* Spielerliste Check-In */}
+        {/* Spielerliste Check-In (nur aktive Vereinsmitglieder) */}
         <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto pr-1">
-          {players.filter(p => !p.isGuest).map(player => {
+          {players.filter(p => p.isActive && !p.isGuest).map(player => {
             const att = attendance[player.id] || { round1: false, round2: false, round3: false };
             const isAnyActive = att.round1 || att.round2 || att.round3;
 
@@ -714,6 +729,13 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
             );
           })}
         </div>
+
+        {pausedMembersCount > 0 && (
+          <div className="mt-2 text-[11px] text-slate-400 text-right">
+            {pausedMembersCount}{' '}
+            {pausedMembersCount === 1 ? 'pausierendes Mitglied' : 'pausierende Mitglieder'} ausgeblendet (änderbar im Reiter „Spieler“)
+          </div>
+        )}
 
         {/* Warnung bei zu wenigen Spielern */}
         {warningMsg && (
@@ -893,7 +915,7 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
       <DropoutModal
         isOpen={isDropoutModalOpen}
         onClose={() => setIsDropoutModalOpen(false)}
-        players={players}
+        players={players.filter(p => p.isActive)}
         activeRound={activeRoundTab}
         attendanceMap={attendance}
         onConfirmDropout={handleConfirmDropout}
@@ -913,7 +935,7 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
       <GuestModal
         isOpen={isGuestModalOpen}
         onClose={() => setIsGuestModalOpen(false)}
-        availableHosts={players.filter(p => !p.isGuest)}
+        availableHosts={players.filter(p => p.isActive && !p.isGuest)}
         onAddGuest={handleAddGuest}
       />
 

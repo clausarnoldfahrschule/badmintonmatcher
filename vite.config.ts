@@ -10,12 +10,13 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: ['badminton-shuttle.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
       manifest: {
         name: 'Badminton Matchmaker',
         short_name: 'Matchmaker',
         description: 'Intelligenter Trainings- und Spielplan-Generator für Badminton',
+        lang: 'de',
         theme_color: '#059669',
         background_color: '#0f172a',
         display: 'standalone',
@@ -41,9 +42,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
-        cleanupOutdatedCaches: true,
-        clientsClaim: true,
-        skipWaiting: true
+        cleanupOutdatedCaches: true
       }
     })
   ],

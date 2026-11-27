@@ -7,13 +7,13 @@ Willkommen beim offiziellen Handbuch für den **Badminton Matchmaker**. Dieses D
 ## Inhaltsverzeichnis
 1. [Philosophie & Grundkonzept](#1-philosophie--grundkonzept)
 2. [Ablauf eines Trainingsabends](#2-ablauf-eines-trainingsabends)
-3. [Die drei Rundenmodi im Detail](#3-die-drei-rundemodi-im-detail)
+3. [Die drei Rundenmodi im Detail](#3-die-drei-rundenmodi-im-detail)
 4. [Sonderregeln: Trainer-Joker & Einzel](#4-sonderregeln-trainer-joker--einzel)
 5. [Gastspieler-Modus ("Gäste")](#5-gastspieler-modus-gäste)
-6. [Turniermodus ("Turniervorbereitung")](#6-turniermodus-turniervorbereitung)
+6. [Turniermodus ("Turniervorbereitung")](#6-turniermodus-turniervorbereitung-)
 7. [Ergebniserfassung & Selbsteinstufungssystem](#7-ergebniserfassung--selbsteinstufungssystem)
 8. [Spieler-Stammdaten & Spielstärken](#8-spieler-stammdaten--spielstärken)
-9. [Datensicherung, Verschlüsselung & Vertretung](#9-datensicherung-verschlüsselung--vertretung)
+9. [Datensicherung, Urlaubsvertretung & QR-Code Schnellübergabe](#9-datensicherung-urlaubsvertretung--qr-code-schnellübergabe)
 10. [Offline-Nutzung & Installation als App (PWA)](#10-offline-nutzung--installation-als-app-pwa)
 
 ---
@@ -31,31 +31,31 @@ Der **Badminton Matchmaker** löst die typischen Probleme von Badminton-Hobbyspi
 ## 2. Ablauf eines Trainingsabends
 
 ### Schritt 1: Anwesenheit erfassen (Check-In)
-1. Im Tab **„Trainingsabend“** die Anwesenheit der Spieler prüfen.
+1. Im Reiter **„Training“** die Anwesenheit der Spieler prüfen (dauerhaft pausierende Mitglieder werden hier automatisch ausgeblendet).
 2. Über die Buttons **„Alle an“** oder **„Alle aus“** den Grundzustand setzen.
-3. Einzelne Spieler an- oder abwählen.
+3. Einzelne Spieler per Fingertipp an- oder abwählen.
 4. **Teilzeit-Spieler:** Kommt ein Spieler erst später (z. B. ab Runde 2) oder geht früher (z. B. nach Runde 2), können die Buttons `R1`, `R2`, `R3` gezielt aktiviert oder deaktiviert werden.
-5. **Gäste anmelden:** Falls Neuzugänge oder Freunde dabei sind, über `+ Gast anmelden` erfassen (siehe [Kapitel 5](#5-gastspieler-modus-gäste)).
+5. **Gäste anmelden:** Falls Neuzugänge oder Freunde dabei sind, über **`+ Gast`** erfassen (siehe [Kapitel 5](#5-gastspieler-modus-gäste)).
 
 ### Schritt 2: Spielplan berechnen
 - Auf den grünen Button **„🏸 Spielplan für heute berechnen“** tippen.
-- Der Algorithmus berechnet in Sekundenbruchteilen die optimale Aufteilung aller 3 Runden unter Berücksichtigung der Stärken und der Historie der letzten Wochen.
+- Der Algorithmus berechnet in Sekundenbruchteilen die optimale Aufteilung aller 3 Runden unter Berücksichtigung der Stärken und der Historie der letzten Wochen (sowohl Partner als auch Gegner rotieren aktiv).
 
 ### Schritt 3: Der Abend läuft
-- Oben im Spielplan zwischen den Reitern **„Runde 1“**, **„Runde 2“** und **„Runde 3“** wechseln.
+- Oben im Spielplan zwischen den Reitern **„Runde 1: Niveau“**, **„Runde 2: Mentor“** und **„Runde 3: Social“** wechseln.
 - Die Spieler rufen ihre Felder auf und spielen.
 
 ### Schritt 4: Spontanausfall / Verletzung behandeln
 - Verletzt sich ein Spieler oder muss spontan gehen:
-  1. Den roten Button **„Spontanausfall melden“** anklicken.
+  1. Den gelben Button **„Ausfall melden“** antippen.
   2. Den betroffenen Spieler auswählen und angeben, ab welcher Runde er ausfällt.
   3. Die App berechnet die verbleibenden Runden blitzschnell neu, während bereits gespielte Runden unberührt bleiben.
 
 ### Schritt 5: Abend abschließen & in Historie sichern
-- Am Ende des Trainings auf **„Abend abschließen & in Historie sichern“** klicken.
-- Dies speichert die heutigen Spielpaarungen, damit sie nächste Woche bei der Berechnung vermieden werden.
-- Wurden in Runde 1 Ergebnisse eingegeben, prüft das System automatisch, ob Stärke-Korrekturen vorgeschlagen werden sollen.
-- Für den nächsten Abend auf **„Neuer Abend“** klicken (hierbei können temporäre Gäste mit einem Klick entfernt werden).
+- Am Ende des Trainings auf **„Abend abschließen & in Historie sichern“** tippen.
+- Dies speichert die heutigen Spielpaarungen, damit sie in den kommenden Wochen bei der Berechnung vermieden werden.
+- Wurden in Runde 1 Ergebnisse eingegeben, prüft das System automatisch, ob ein Stufenwechsel vorgeschlagen werden soll.
+- Für die nächste Woche auf **„Neuer Abend“** tippen (sollte das Sichern in der Historie vergessen worden sein, weist die App freundlich darauf hin; temporäre Gäste können getrennt entfernt oder behalten werden).
 
 ---
 
@@ -90,12 +90,12 @@ Ein Spielabend besteht standardmäßig aus drei Runden mit unterschiedlicher Dra
 Für Schnuppertrainings, Freunde von Vereinsmitgliedern und spontane Gäste:
 
 1. **Gast anlegen:**
-   - Klick auf `+ Gast anmelden` im Trainingsbereich.
+   - Tippe im Reiter **„Training“** oben auf **`+ Gast`**.
    - Name eingeben und grobe Spielstärke (1–10) schätzen.
-   - **Einladenden Spieler (Host)** auswählen oder `— Ohne Einladung / Alleine da —` wählen.
+   - **Einladenden Spieler (Freund / Host)** auswählen oder `— Ohne Einladung (Spontaner Gast) —` wählen.
 2. **Freundschafts-Bonus:**
    - Ein Gast möchte meist mit seinem einladenden Freund spielen. In Runde 2 und 3 erhalten Gast und Freund einen starken Paarungs-Bonus, sodass sie bevorzugt auf demselben Feld spielen.
-   - In Runde 1 spielen sie zusammen auf einem Feld, wenn ihr Stärkeunterschied moderat ist ($\le 2.0$). Ist der Unterschied extrem groß (z. B. Liga vs. Anfänger), bleibt Runde 1 getrennt, und sie spielen in R2/R3 garantiert zusammen.
+   - In Runde 1 spielen sie zusammen auf einem Feld, wenn ihr Stärkeunterschied moderat ist (≤ 2,0). Ist der Unterschied extrem groß (z. B. Liga vs. Anfänger), bleibt Runde 1 getrennt, und sie spielen in R2/R3 garantiert zusammen.
 3. **100 % Wertungsschutz:**
    - Matches mit Gastspielern werden niemals für Stärkekorrekturen ausgewertet, selbst wenn Punkte erfasst werden.
 4. **Übernahme als Vereinsmitglied:**
@@ -108,7 +108,7 @@ Für Schnuppertrainings, Freunde von Vereinsmitgliedern und spontane Gäste:
 Vor anstehenden Meisterschaften, Ranglistenturnieren oder Vereinsturnieren können feste Paarungen oder Schleifchen-Kandidaten gezielt trainieren.
 
 ### A. Doppel- & Mixed-Turnier
-- **Feste Paare erfassen:** Im Dialog `🏆 Turniermodus` werden feste Doppelpaare (z. B. Claus + Simone, Alex + Nico) hinterlegt.
+- **Feste Paare erfassen:** Im Reiter **„Training“** auf **`Turnier`** tippen und feste Doppelpaare (z. B. Claus + Simone, Alex + Nico) hinterlegen.
 - **Mehrfach-Paarungen (Überschneidungen):**
   - Ein Spieler darf problemlos in mehreren Paaren gemeldet sein (z. B. Claus mit Simone für Mixed und Claus mit Nico für Herrendoppel).
   - Die App verteilt sie automatisch intelligent über den Abend: In Runde 1 spielt Claus mit Simone, in Runde 2 oder 3 spielt Claus mit Nico.
@@ -133,36 +133,36 @@ Die Erfassung von Spielergebnissen ist **vollständig optional**.
 ### Auswertungs-Kriterien
 - Nur Spiele aus **Runde 1 (Niveau-Gleichheit)** fließen in die Wertung ein (in R2 und R3 sind Paarungen zu heterogen).
 - Runden mit Trainer-Joker oder Gastspielern werden komplett ignoriert.
-- Gespielt werden 2 Gewinnsätze. Die Punktedifferenz beider Sätze bestimmt das Ergebnis:
+- Gespielt werden im Training **2 Sätze** (auch ein Remis / 1:1 nach Sätzen ist möglich). Die Punktedifferenz aus beiden Sätzen bestimmt das Ergebnis:
   - **Differenz < 10 Punkte:** Spiel war ausgeglichen (Signal = 0).
   - **Differenz 10–20 Punkte:** Mäßiges Übergewicht (Signal = ±1).
   - **Differenz > 20 Punkte:** Starkes Übergewicht (Signal = ±2).
 - **Überraschungssignal:** Die errechnete Stärkedifferenz vor dem Spiel wird mit dem tatsächlichen Ausgang verrechnet. Ein erwarteter Favoritensieg wird gedämpft; ein Underdog-Sieg liefert ein starkes Signal.
 
-### Der Zusatzwert (`skillAdjustment`, max. ±1.5) & Stufenwechsel
+### Der Zusatzwert (`skillAdjustment`, max. ±1,5) & Stufenwechsel
 - **Lautlose Feinanpassung im Hintergrund:**
-  - Erreicht ein Spieler über mehrere R1-Matches mit verschiedenen Partnern ein klares Überraschungssignal, wird sein Zusatzwert (`skillAdjustment`) im Hintergrund sanft um $\pm 0{,}3$ angepasst.
+  - Erreicht ein Spieler über mehrere R1-Matches mit verschiedenen Partnern ein klares Überraschungssignal, wird sein Zusatzwert (`skillAdjustment`) im Hintergrund sanft um **±0,3** angepasst.
   - Der Trainer wird hierbei **nicht** mit ständigen Zwischenfragen oder Popups belastet. Die Paarungs-Engine arbeitet im Hintergrund bereits mit der optimierten effektiven Stärke.
-- **Rückfrage nur bei echtem Stufenwechsel (Schwelle $\pm 0{,}8$):**
-  - Spielt ein Spieler über Wochen so konstant stark, dass sein Zusatzwert $\ge +0{,}8$ erreicht, poppt das Banner **„Vorschlag zum Stufenwechsel“** auf:
+- **Rückfrage nur bei echtem Stufenwechsel (Schwelle ±0,8):**
+  - Spielt ein Spieler über Wochen so konstant stark, dass sein Zusatzwert **≥ +0,8** erreicht, erscheint das Banner **„Vorschlag zum Stufenwechsel“**:
     *„Max M. von Stufe 6 auf Stufe 7 befördern?“*
-  - Umgekehrt bei konstanter Unterforderung ($\le -0{,}8$): Vorschlag zur Anpassung (z. B. 5 auf 4).
+  - Umgekehrt bei konstanter Unterforderung (**≤ −0,8**): Vorschlag zur Anpassung (z. B. 5 auf 4).
 - **Entscheidung durch den Trainer:**
-  - **Befördern / Anpassen:** Der Basiswert steigt/sinkt um 1 Stufe, der Zusatzwert wird sauber auf $0{,}0$ zurückgesetzt und der Spieler hat wieder den vollen Entwicklungsspielraum.
-  - **Belassen:** Der Trainer lehnt ab. Der Zusatzwert wird gedämpft (unter 0.8), sodass der Trainer am nächsten Abend nicht sofort wieder gefragt wird.
-  - Über das Zurücksetzen-Icon (`RotateCcw`) in den Stammdaten kann der Zusatzwert jederzeit auf $0{,}0$ zurückgesetzt werden.
+  - **Befördern / Anpassen:** Der Basiswert steigt/sinkt um 1 Stufe, der Zusatzwert wird sauber auf **0,0** zurückgesetzt und der Spieler hat wieder den vollen Entwicklungsspielraum.
+  - **Belassen:** Der Trainer lehnt ab. Der Zusatzwert wird gedämpft (auf ±0,4), sodass der Trainer am nächsten Abend nicht sofort wieder gefragt wird.
+  - Über das Zurücksetzen-Icon (`RotateCcw`) in den Stammdaten kann der Zusatzwert jederzeit auf **0,0** zurückgesetzt werden.
 
 ---
 
 ## 8. Spieler-Stammdaten & Spielstärken
 
-Im Tab **„Spieler“** werden alle Mitglieder verwaltet:
+Im Reiter **„Spieler“** werden alle Mitglieder verwaltet:
 - **Basis-Spielstärke (1 bis 10):**
   - 1–3: Einsteiger / Anfänger
   - 4–6: Solider Hobbyspieler
   - 7–8: Stark / Ambitioniert
   - 9–10: Liga / Top-Spieler
-- **Status:** Aktiv oder Pausierend (z. B. bei längerer Verletzung).
+- **Status (Aktiv / Pausierend):** Über das Personen-Symbol links neben dem Namen kann ein Mitglied bei längerer Verletzung oder Pause als *pausierend* markiert werden. Pausierende Mitglieder werden im Reiter **„Training“** automatisch aus der Check-In-Liste ausgeblendet, bis sie wieder aktiviert werden.
 - **Zusatzwert einsehen & zurücksetzen:**
   - Hat ein Spieler einen aktiven Zusatzwert, wird dieser angezeigt (z. B. `Stärke 6 (+0.3)`).
   - Über das Zurücksetzen-Symbol (`RotateCcw`) kann die Feinanpassung jederzeit auf den reinen Trainer-Basiswert zurückgesetzt werden.
@@ -171,28 +171,28 @@ Im Tab **„Spieler“** werden alle Mitglieder verwaltet:
 
 ## 9. Datensicherung, Urlaubsvertretung & QR-Code Schnellübergabe
 
-Alle Daten liegen im lokalen Speicher des Browsers (`localStorage`). Es gibt zwei Wege, um der Urlaubsvertretung den aktuellen Datenstand (Spieler, Stärken, Formwerte, Historie und Turniereinstellungen) zu übergeben:
+Alle Daten liegen im lokalen Speicher des Browsers (`localStorage`). Im Reiter **„Transfer“** gibt es zwei Wege, um der Urlaubsvertretung den aktuellen Datenstand (Spieler, Stärken, Formwerte, laufende Evidenz, Historie und Turniereinstellungen) zu übergeben:
 
 ### Methode 1: 📱 Schnellübergabe per QR-Code (Empfohlen – Direkt in der Halle)
 Die eleganteste und schnellste Methode – ganz ohne Datei, USB-Stick, WhatsApp oder E-Mail:
 1. **Trainer (geht in den Urlaub):**
-   - Öffnet den Tab **„Datensicherung“**.
+   - Öffnet oben rechts den Reiter **„Transfer“**.
    - Tippt auf **„QR-Code anzeigen“**.
    - Auf dem Bildschirm erscheint ein hochkompakter, optimierter QR-Code mit der gesamten Datenbank (alle Vereinsmitglieder, Stärken, Trendwerte & Turniermodus).
 2. **Vertretung (übernimmt das Training):**
    - Öffnet die Badminton Matchmaker Web-App auf dem eigenen Smartphone.
-   - Geht in den Tab **„Datensicherung“** und tippt auf **„Kamera öffnen & scannen“**.
+   - Wechselt oben rechts in den Reiter **„Transfer“** und tippt auf **„Kamera öffnen & scannen“**.
    - Hält die Smartphone-Kamera kurz vor das Display des Trainers.
    - **Fertig!** Das Handy vibriert kurz zur Bestätigung, und der gesamte Datenstand ist in unter einer Sekunde synchronisiert.
-3. *Fallback:* Sollte die Kamera blockiert sein, kann die Vertretung alternativ einen Screenshot/Foto aus der Galerie auswählen oder den kompakten Code per Text einfügen.
+3. *Fallback:* Sollte die Kamera blockiert sein, kann die Vertretung alternativ über **„Foto / Screenshot auswählen“** ein Bild aus der Galerie wählen oder den kompakten Text-Code einfügen.
 
 ### Methode 2: 🔒 Verschlüsselter Datei-Transfer (.enc) (Aus der Ferne / WhatsApp)
 Ideal, wenn die Übergabe nicht persönlich in der Sporthalle stattfindet:
-1. Im Tab **„Datensicherung“** den Bereich **„Daten verschlüsselt exportieren“** wählen.
-2. Ein sicheres Übergabe-Passwort vergeben.
+1. Im Reiter **„Transfer“** weiter unten den Bereich **„Daten verschlüsselt exportieren“** wählen.
+2. Ein sicheres Übergabe-Passwort vergeben und auf **„Backup herunterladen (.enc)“** tippen.
 3. Die heruntergeladene Datei (`badminton-backup-....enc`) ist per **AES-GCM (256-Bit, PBKDF2 mit 100.000 Iterationen)** nach modernsten Standards verschlüsselt (DSGVO-konform für Personennamen).
 4. Datei per WhatsApp, Signal oder E-Mail an die Vertretung schicken und das Passwort separat (z. B. per Telefon) mitteilen.
-5. Die Vertretung wählt im selben Menü **„Backup entschlüsseln & importieren“**, lädt die Datei hoch, gibt das Passwort ein und arbeitet mit dem exakten Datenstand weiter.
+5. Die Vertretung wählt im Reiter **„Transfer“** unter **„Backup entschlüsseln & importieren“** die Datei aus, gibt das Passwort ein, tippt auf **„Datenbank importieren“** und arbeitet mit dem exakten Datenstand weiter.
 
 ---
 

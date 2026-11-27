@@ -1,5 +1,6 @@
 import React from 'react';
 import { SinglesMatch } from '../types';
+import { getEffectiveSkill } from '../services/pairingEngine';
 import { User, Trophy, Zap, Sparkles } from 'lucide-react';
 
 interface SinglesCourtCardProps {
@@ -36,22 +37,27 @@ export const SinglesCourtCard: React.FC<SinglesCourtCardProps> = ({ match }) => 
         </div>
 
         <span className={`text-xs font-bold px-2 py-0.5 rounded-md ${
-          player.skill >= 8
+          getEffectiveSkill(player) >= 8
             ? 'bg-purple-100 text-purple-700'
-            : player.skill >= 6
+            : getEffectiveSkill(player) >= 6
             ? 'bg-blue-100 text-blue-700'
-            : player.skill >= 4
+            : getEffectiveSkill(player) >= 4
             ? 'bg-emerald-100 text-emerald-700'
             : 'bg-amber-100 text-amber-700'
         }`}>
           Lv {player.skill}
+          {!isTrainer && !player.isGuest && player.skillAdjustment && Math.abs(player.skillAdjustment) >= 0.1 ? (
+            <span className="text-[10px] opacity-80 ml-0.5">
+              ({player.skillAdjustment > 0 ? `+${player.skillAdjustment}` : player.skillAdjustment})
+            </span>
+          ) : null}
         </span>
       </div>
     );
   };
 
   if (isTrainerChallenge && player3) {
-    const pairTotal = player2.skill + player3.skill;
+    const pairTotal = Math.round((getEffectiveSkill(player2) + getEffectiveSkill(player3)) * 10) / 10;
 
     return (
       <div className="bg-white rounded-2xl shadow-sm border border-purple-200 overflow-hidden hover:shadow-md transition">

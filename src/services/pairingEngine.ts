@@ -12,6 +12,7 @@
  */
 
 import { Player, Match, Team, RoundPlan, HistoricalPairing, SessionPlan, SinglesMatch, TournamentConfig, TournamentPair } from '../types';
+import { getLocalDateString } from '../utils/date';
 
 export const TRAINER_ID = 'trainer-joker';
 
@@ -548,7 +549,7 @@ function selectRestingPlayers(
     }
   }
 
-  const todaySeed = new Date().toISOString().split('T')[0];
+  const todaySeed = getLocalDateString();
 
   // Spieler sortieren:
   // 1. Wer heute am wenigsten pausiert hat, pausiert als Nächstes
@@ -1142,7 +1143,7 @@ export function generateFullSession(
     tournamentConfig?: TournamentConfig;
   } = {}
 ): SessionPlan {
-  const today = new Date().toISOString().split('T')[0];
+  const today = getLocalDateString();
 
   // Runde 1: Niveau
   const r1 = generateRoundPlan({

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { exportEncryptedBackup, importEncryptedBackup, resetToDemo, loadPlayers } from '../services/storage';
+import { getLocalDateString } from '../utils/date';
 import { QrShowModal } from './QrShowModal';
 import { QrScanModal } from './QrScanModal';
 import { ShieldCheck, Download, Upload, KeyRound, AlertCircle, CheckCircle, RefreshCcw, QrCode, Camera, Sparkles } from 'lucide-react';
@@ -44,7 +45,7 @@ export const TransferView: React.FC<TransferViewProps> = ({ onDataChanged }) => 
       const blob = new Blob([encryptedData], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      const dateStr = new Date().toISOString().split('T')[0];
+      const dateStr = getLocalDateString();
       link.href = url;
       link.download = `badminton-backup-${dateStr}.enc`;
       document.body.appendChild(link);

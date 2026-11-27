@@ -7,6 +7,7 @@
 
 import { Player, HistoricalPairing, BackupData, SessionPlan, TournamentConfig } from '../types';
 import { encryptData, decryptData } from '../utils/crypto';
+import { getLocalDateString } from '../utils/date';
 import LZString from 'lz-string';
 
 const STORAGE_KEYS = {
@@ -177,7 +178,7 @@ export function loadTournamentConfig(): TournamentConfig {
 
     // Automatische Deaktivierung nach Ablauf des Turniertages
     if (config.isActive && config.tournamentDate) {
-      const today = new Date().toISOString().split('T')[0];
+      const today = getLocalDateString();
       if (config.tournamentDate < today) {
         config.isActive = false;
         saveTournamentConfig(config);
@@ -246,7 +247,10 @@ export async function importEncryptedBackup(
   }
   if (data.tournamentConfig) {
     saveTournamentConfig(data.tournamentConfig);
+  } else {
+    saveTournamentConfig(DEFAULT_TOURNAMENT_CONFIG);
   }
+  clearActiveSession();
 
   return {
     playersCount: data.players.length,
@@ -401,7 +405,7 @@ export function parseAndImportCompactQRPayload(qrString: string): {
     const evidence = Array.isArray(compactEv) && compactEv.length > 0
       ? {
           records: compactEv.map((evItem: any[]) => ({
-            date: new Date().toISOString().split('T')[0],
+            date: getLocalDateString(),
             partnerId: String(evItem[0] || ''),
             opponentIds: ['', ''] as [string, string],
             pointDiff: 0,
@@ -449,7 +453,7 @@ export function parseAndImportCompactQRPayload(qrString: string): {
     historyCount = restoredHistory.length;
   }
 
-  // 4. Turniermodus
+  // 4. Turniermodus (falls nicht im QR-Code enthalten, aktives lokales Turnier sauber ausschalten)
   let tournamentImported = false;
   if (payload.tc) {
     const tc = payload.tc;
@@ -468,7 +472,12 @@ export function parseAndImportCompactQRPayload(qrString: string): {
       schleifchenPlayerIds: Array.isArray(tc.s) ? tc.s : []
     });
     tournamentImported = Boolean(tc.a);
+  } else {
+    saveTournamentConfig(DEFAULT_TOURNAMENT_CONFIG);
   }
+
+  // Alte lokale Trainingssitzung zurücksetzen, damit der frisch importierte Kader sofort aktiv ist
+  clearActiveSession();
 
   return {
     playersCount: players.length,

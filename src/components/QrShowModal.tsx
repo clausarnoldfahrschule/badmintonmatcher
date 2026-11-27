@@ -71,7 +71,7 @@ export const QrShowModal: React.FC<QrShowModalProps> = ({ isOpen, onClose, playe
           <div className="flex items-start gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
             <p className="text-xs text-emerald-950 leading-relaxed font-medium">
-              Deine Urlaubsvertretung öffnet die Badminton-App, tippt auf <strong>„QR-Code scannen“</strong> und hält die Kamera auf dein Display.
+              Deine Urlaubsvertretung wechselt auf ihrem Handy in den Reiter <strong>„Transfer“</strong>, tippt auf <strong>„Kamera öffnen &amp; scannen“</strong> und hält die Kamera auf dein Display.
             </p>
           </div>
         </div>

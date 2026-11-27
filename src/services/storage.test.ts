@@ -247,6 +247,34 @@ describe('Storage Service & Encrypted Transfer', () => {
       expect(restoredTournament.pairs).toHaveLength(1);
     });
 
+    it('sollte beim QR-Import alte Sitzungen leeren und inaktive Turniere ausschalten', () => {
+      // Sender hat KEIN aktives Turnier
+      savePlayers([{ id: 'siggi', name: 'Siggi', skill: 7, isActive: true, createdAt: 100 }]);
+      saveTournamentConfig({ isActive: false, type: 'doubles', pairs: [], schleifchenPlayerIds: [] });
+      const qrPayload = generateCompactQRPayload();
+
+      // Auf dem Gerät der Vertretung liegt noch eine alte Sitzung + altes aktives Turnier
+      saveActiveSession({
+        sessionPlan: { date: '2026-01-01', rounds: [] as any },
+        attendance: { alt: { round1: true, round2: true, round3: true } },
+        activeRoundTab: 3,
+        trainerAvailable: true
+      });
+      saveTournamentConfig({
+        isActive: true,
+        type: 'schleifchen',
+        tournamentDate: '2099-12-31',
+        title: 'Altes Turnier',
+        pairs: [],
+        schleifchenPlayerIds: ['alt']
+      });
+
+      const result = parseAndImportCompactQRPayload(qrPayload);
+      expect(result.tournamentImported).toBe(false);
+      expect(loadActiveSession()).toBeNull();
+      expect(loadTournamentConfig().isActive).toBe(false);
+    });
+
     it('sollte fremde oder ungültige QR-Codes ablehnen', () => {
       expect(() => {
         parseAndImportCompactQRPayload('https://example.com/restaurant-menu');

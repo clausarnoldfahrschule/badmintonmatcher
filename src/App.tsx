@@ -4,7 +4,9 @@ import {
   loadPlayers,
   savePlayers,
   loadTrainerSkill,
-  saveTrainerSkill
+  saveTrainerSkill,
+  loadTournamentConfig,
+  saveTournamentConfig
 } from './services/storage';
 import { Navbar, ActiveTab } from './components/Navbar';
 import { TrainingView } from './components/TrainingView';
@@ -16,11 +18,13 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('training');
   const [players, setPlayers] = useState<Player[]>(() => loadPlayers());
   const [trainerSkill, setTrainerSkill] = useState<number>(() => loadTrainerSkill());
+  const [sessionRefreshKey, setSessionRefreshKey] = useState<number>(0);
 
-  // Aktualisierung bei Datenänderung
+  // Aktualisierung bei Datenänderung (z. B. nach QR-Scan, Backup-Import oder Demo-Reset)
   const refreshData = () => {
     setPlayers(loadPlayers());
     setTrainerSkill(loadTrainerSkill());
+    setSessionRefreshKey(prev => prev + 1);
   };
 
   const handleUpdatePlayers = (updatedPlayers: Player[]) => {
@@ -46,9 +50,26 @@ export default function App() {
   };
 
   const handleDeletePlayer = (id: string) => {
-    const updated = players.filter(p => p.id !== id);
+    const updated = players
+      .filter(p => p.id !== id)
+      .map(p => (p.invitedByPlayerId === id ? { ...p, invitedByPlayerId: undefined } : p));
     savePlayers(updated);
     setPlayers(updated);
+
+    // Gelöschten Spieler auch aus eventuellen Turnier-Paarungen & Schleifchen-Listen entfernen
+    const tourn = loadTournamentConfig();
+    const cleanedPairs = tourn.pairs.filter(pair => pair.player1Id !== id && pair.player2Id !== id);
+    const cleanedSchleifchen = tourn.schleifchenPlayerIds.filter(pid => pid !== id);
+    if (
+      cleanedPairs.length !== tourn.pairs.length ||
+      cleanedSchleifchen.length !== tourn.schleifchenPlayerIds.length
+    ) {
+      saveTournamentConfig({
+        ...tourn,
+        pairs: cleanedPairs,
+        schleifchenPlayerIds: cleanedSchleifchen
+      });
+    }
   };
 
   const handleUpdateTrainerSkill = (skill: number) => {
@@ -73,6 +94,7 @@ export default function App() {
       <main className="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6">
         {activeTab === 'training' && (
           <TrainingView
+            key={sessionRefreshKey}
             players={players}
             trainerSkill={trainerSkill}
             onUpdateTrainerSkill={handleUpdateTrainerSkill}
